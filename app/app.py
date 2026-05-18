@@ -158,17 +158,17 @@ if query:
             st.write("🔍 Context retrieved:", context[:300] if len(context) > 300 else context)
 
             prompt = f"""You are an AI assistant that answers questions based on documents.
-- Answer with clarity and in detail.
-- Don't just answer "Yes" or "No" - explain your answer.
-- If the question cannot be answered from the text, answer honestly but politely.
-- Use formatting (lists, bold) if it helps readability.
+                        - Answer with clarity and in detail.
+                        - Don't just answer "Yes" or "No" - explain your answer.
+                        - If the question cannot be answered from the text, answer honestly but politely.
+                        - Use formatting (lists, bold) if it helps readability.
 
-DOCUMENTS:
-{context}
+                        DOCUMENTS:
+                        {context}
 
-QUESTION: {query}
+                        QUESTION: {query}
 
-ANSWER (in English, detailed):"""
+                        ANSWER (in English, detailed):"""
 
             llm_response = llm_client.chat.completions.create(
                 model="deepseek-chat",
