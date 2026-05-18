@@ -6,14 +6,28 @@ OmniDoc AI is a RAG (Retrieval-Augmented Generation) powered document Q&A system
 
 ---
 
-## 🎯 What It Does
+## 🎯 How It Works
 
 ```
-You upload a PDF  →  System chunks & embeds it  →  You ask a question
-                                                        ↓
-                                              Vector search finds relevant chunks
-                                                        ↓
-                                              DeepSeek LLM generates the answer
+📄 Upload PDF/TXT
+        │
+        ▼
+🔪 Smart Chunking          ← 500 words, 50-word overlap
+        │
+        ▼
+🧠 Vector Embedding        ← all-MiniLM-L6-v2
+        │
+        ▼
+💾 Supabase/pgvector       ← stored for retrieval
+        │
+        ▼
+❓ You Ask a Question
+        │
+        ▼
+🔍 Cosine Similarity       ← finds top 5 relevant chunks
+        │
+        ▼
+🤖 DeepSeek LLM            ← generates grounded answer
 ```
 
 ---
@@ -123,8 +137,8 @@ DEEPSEEK_API_KEY=your_deepseek_api_key
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/omni-doc-ai.git
-cd omni-doc-ai
+git clone https://github.com/Fanis3310/rag-document-qa.git
+cd rag-document-qa
 
 # Create virtual environment
 python -m venv venv
